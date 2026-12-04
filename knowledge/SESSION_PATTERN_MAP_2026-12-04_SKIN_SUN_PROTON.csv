@@ -1,0 +1,22 @@
+item,value,unit,note
+sphere_energy_fraction,0.250000,of nameplate,exact 1/4
+sphere_lit_fraction,0.500000,of cells,mean cosine exactly 1/2
+cube_face_energy,0.166666,of nameplate,truncation toward zero 6 places
+cube_edge_cosine,0.707106,cosine,Tim table cut
+cube_edge_energy,0.235702,of nameplate,sqrt(2)/6 cut
+cube_corner_cosine,0.577350,cosine,1/sqrt(3) cut
+cube_corner_energy,0.288675,of nameplate,sqrt(3)/6 cut
+cube_beats_sphere_cone_deg,30,degrees,from body diagonal
+three_face_cone_deg,35.264389,degrees,cut toward zero
+pose_margin_fraction,0.038675,of nameplate,corner minus sphere
+pose_margin_W_per_m2_skin,5.801,watt,at 150 W/m2 nameplate
+cylinder_broadside,0.318309,of own skin,1/pi cut
+cylinder_vs_sphere,1.273239,ratio,4/pi cut
+earth_noon_basis,1000,W/m2,assumption not today's sky
+moon_sunlight,1361,W/m2,no air
+moon_factor,1.361,ratio,1361/1000
+mars_mean_toa,586,W/m2,mean distance above dust
+mars_factor,0.586,ratio,not more effective than Earth noon
+cell_efficiency,0.15,fraction,flexible-cell assumption
+proton_per_ampere,6.24e18,H+/s,one proton per electron
+five_mA_five_hours,0.93,mmol,order of one 1 meq turnover
