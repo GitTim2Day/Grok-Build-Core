@@ -1,0 +1,31 @@
+row_id,regime,item,token,note
+1,KERNEL,center,STATION,not a planet
+2,KERNEL,primitive,SPHERE_AS_OCTET,edge-channel primitive already sealed 2026-11-28
+3,KERNEL,coverage,FULL,no blind octant
+4,KERNEL,poles,TWO,which axes is a field token
+5,KERNEL,equator,RING,sideways arrival; horizon channel not earned
+6,KERNEL,prongs,RADIAL,channels write tokens
+7,KERNEL,mind,ABSENT,awareness is not a mind
+8,KERNEL,emotion,ABSENT,emotions stay off this shell
+9,KERNEL,clock,STATION,append-only; not GPS; not a ground clock
+10,KERNEL,beacons,EARTH_MARS_SUN_VISITOR,on the shell; not the origin
+11,KERNEL,ground_note,OBSERVER_CELL,points at a station cell; does not rewrite it
+12,KERNEL,actuation,HATCH_THRUSTER_DOCK,separate leaves; not on this shell
+13,KERNEL,bad_or_missing,REFUSE,stays; tag PERFORMANCE_EVAL
+14,KERNEL,ground_only,REFUSE,a ground note is not authority
+15,LEO,pole_a,NADIR,floor present
+16,LEO,pole_b,RAM,default axis
+17,LEO,sun_line,BEACON,power question; not a pole swap; not a second sphere
+18,LEO,floor,PRESENT,
+19,LEO,equator,APPROACH_DEBRIS_RAM_RADIATORS_ARRAYS,
+20,LEO,noise_cage,DRAG_PLASMA_DEBRIS_DENSE_ECLIPSE_FAST,
+21,LEO,external_check,GPS_PRESENT,check only; not the clock
+22,LEO,ground_loop,SHORT,name; no duration sealed
+23,TRANSFER_OR_PLANTED,pole_a,SUN_LINE,no floor
+24,TRANSFER_OR_PLANTED,pole_b,STATION_AXIS,station names SPIN or DOCK; not chosen here
+25,TRANSFER_OR_PLANTED,floor,ABSENT,planted means no nearby body supplies a floor
+26,TRANSFER_OR_PLANTED,equator,SIDEWAYS_ARRIVAL,
+27,TRANSFER_OR_PLANTED,noise_cage,SUN_VS_DEEP_COLD_DUST_SPARSE_PARTICLE,
+28,TRANSFER_OR_PLANTED,external_check,GPS_ABSENT,
+29,TRANSFER_OR_PLANTED,ground_loop,LONG,name; no duration sealed; local hold is the only hold
+30,BOTH,architecture,ONE_SPHERE,field tokens; not a second design
