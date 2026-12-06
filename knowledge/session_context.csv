@@ -1,0 +1,8 @@
+when,what,where,sha256,status,points_at
+2026-12-05T18:06:15-05:00,GCD retired as a subject. Ratio gate refuses 37:0.,email 1a24875a06e803e6 | Drive 1N-HprOc6tpD-hlExLmx6HChMFwY5Jx7c,6ec12abaf4ccfbddff5b6ea6da156269fd8f0c47b07a34c185383dee0a7b6f52,sealed,
+2026-12-05T18:20:35-05:00,ratio_gate.py Drive upload,GitHub knowledge/ratio_gate.py | Drive 1b0rwdM8U6vG3rhe60H1UpAJEDQXrJ7nY,f05b5d113eefe73cb33b798cba1923dd2aa55d781500ef36b1225d9b4bb83d3e,sealed,2026-12-05T18:06:15-05:00
+2026-12-05T18:20:36-05:00,svct_aar_spine.py Drive upload,GitHub knowledge/svct_aar_spine.py | Drive 1nZw9WArVLLDROzMNiFYGvYMqOwDKe1jy,67fa2897bb953c44b73a106bac98fa4d8178d61c7982c0979e06fa5065f7fd2a,sealed,2026-12-05T18:06:15-05:00
+2026-12-05T19:21:27-05:00,Capillary bed parked until a talking listening Pi 5,"chat only, not a sealed file",,parked,
+2026-12-05T20:08:41-05:00,Drive gap closed. The 18:06 line is history.,email 1a248e5fda5eb198 | GitHub knowledge/SESSION_APPEND_2026-12-05_DRIVE_GAP_CLOSED.md | Drive 1tx9XWAab0P3w_986FQ7tNo-K3EPK-GFA,4e0f768d5b78a0f661c150988e16f8645a5912ed9a113da759bcdade5443282f,sealed,2026-12-05T18:06:15-05:00
+2026-12-05T20:19:30-05:00,Bidirectional GitHub name index,email 1a248ef60c0eb6e5 | GitHub knowledge/github_bidirectional_index.py | Drive 1oaQnOMgUBcqa4EdotUqz1Kr74iXOY0dt,82d8156143b64317405a73a09722979bc791c85376722c8085d32a4ea7f89052,sealed,
+2026-12-05T20:21:32-05:00,Shepherd copy of the name index not run,email 1a248f1426d7d618,,open,2026-12-05T20:19:30-05:00
