@@ -5,5 +5,5 @@ def main():
     if len(sys.argv)<2: print("NO_FILE",file=sys.stderr); return 3
     p=sys.argv[1]
     if not os.path.isfile(p): print("MISSING",file=sys.stderr); return 4
-    print(json.dumps({"status":"staged","file":p,"bytes":os.path.getsize(p),"extra":sys.argv[2:]})); return 0
+    print(json.dumps({"status":"staged","file":p,"bytes":os.path.getsize(p)})); return 0
 if __name__=="__main__": sys.exit(main() or 0)
