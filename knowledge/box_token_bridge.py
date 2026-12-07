@@ -28,8 +28,7 @@ def append_cell(content,context,data,semantics,validation,masked):
     return ch
 def pillar(src,status,detail="",masked=""):
     row={"content":"box_token_bridge","context":src,"data":status,"time":time.strftime("%Y-%m-%dT%H:%M:%S%z"),"semantics":detail,"validation":"fail-closed" if status!="PASS" else "pass"}
-    if masked: row["token_masked"]=masked
-    else: row["token_masked"]="none"
+    row["token_masked"]=masked if masked else "none"
     append_cell(row["content"],row["context"],row["data"],row["semantics"],row["validation"],row["token_masked"])
     return json.dumps(row,sort_keys=True)
 def refuse(p):
