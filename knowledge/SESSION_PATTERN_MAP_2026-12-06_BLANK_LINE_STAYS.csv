@@ -1,0 +1,18 @@
+item,decision,evidence
+blank line,not a row and left in place,line 3 stays line 3
+name,line number and fields 0,slips
+clean,false while a blank remains,clean
+append,adds at the end,blank not closed
+commas line,refuse the file,not named as empty
+spaces line,refuse the file,not named as empty
+cut-off row,refuse the file,where required
+quoted empty cells,refuse the file,bytes kept
+commas beside a blank,refuse the append,blank still named
+dead fsync,prior bytes restored,blank included
+header plus blank,first real row does not eat the blank,line 2 stays
+no header,not repaired,bytes kept
+returned slip,memory change is not the file,second slips call
+move blanks to the bottom,refused,line 3 would change
+spine,not changed,blank line remains a chain break
+suite,51 passed 0 failed,twice then both copies
+py,6c79f42b54eb2ad9dead93e0d3189d5447097d078671003d16c0ee74038f08de,size 25281
