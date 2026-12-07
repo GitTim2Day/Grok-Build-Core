@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-import os,sys,json,stat,subprocess,time
+import os,sys,json,stat,subprocess,time,hashlib
+CHAIN=os.path.join(os.path.dirname(os.path.abspath(__file__)),"bridge_bloom.jsonl")
 def mask(t): return str(len(t))+"****"
 def redact(text,tok):
     if not text or not tok: return text or ""
@@ -7,9 +8,29 @@ def redact(text,tok):
     m=mask(tok)
     if m in out: out=out.replace(m,"[REDACTED]")
     return out
+def cell_hash(prev,content,context,data,tstamp,semantics,validation,masked):
+    payload=json.dumps({"prev_hash":prev,"content":content,"context":context,"data":data,"time":tstamp,"semantics":semantics,"validation":validation,"token_masked":masked},sort_keys=True,separators=(",",":"))
+    return hashlib.sha256(payload.encode()).hexdigest()
+def read_head():
+    if not os.path.isfile(CHAIN): return "0"*64,None
+    last=None
+    for line in open(CHAIN):
+        line=line.strip()
+        if line: last=line
+    if not last: return "0"*64,None
+    try: c=json.loads(last); return c.get("cell_hash","0"*64),c
+    except: return "0"*64,None
+def append_cell(content,context,data,semantics,validation,masked):
+    prev,_=read_head(); tstamp=time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    ch=cell_hash(prev,content,context,data,tstamp,semantics,validation,masked)
+    cell={"prev_hash":prev,"content":content,"context":context,"data":data,"time":tstamp,"semantics":semantics,"validation":validation,"token_masked":masked,"cell_hash":ch}
+    with open(CHAIN,"a") as f: f.write(json.dumps(cell,sort_keys=True)+chr(10))
+    return ch
 def pillar(src,status,detail="",masked=""):
     row={"content":"box_token_bridge","context":src,"data":status,"time":time.strftime("%Y-%m-%dT%H:%M:%S%z"),"semantics":detail,"validation":"fail-closed" if status!="PASS" else "pass"}
     if masked: row["token_masked"]=masked
+    else: row["token_masked"]="none"
+    append_cell(row["content"],row["context"],row["data"],row["semantics"],row["validation"],row["token_masked"])
     return json.dumps(row,sort_keys=True)
 def refuse(p):
     try: st=os.lstat(p)
@@ -18,7 +39,7 @@ def refuse(p):
     if st.st_mode & (stat.S_IWGRP|stat.S_IROTH|stat.S_IWOTH|stat.S_IRGRP): return "perms-refused"
     if not (st.st_mode & stat.S_IRUSR): return "not-owner-readable"
     return None
-def resolve():
+def resolve_fresh():
     t=os.environ.get("BOX_ACCESS_TOKEN")
     if t: return t,"env"
     for p in ("~/.config/box/access_token","~/.box/access_token","~/.local/share/box/access_token"):
@@ -28,6 +49,19 @@ def resolve():
         t=open(p).read().strip()
         if t: return t,p
     return None,"no-token"
+def resolve():
+    prev,head=read_head()
+    if head and head.get("data")=="PASS" and head.get("context") in ("env","~/.config/box/access_token","~/.box/access_token","~/.local/share/box/access_token"):
+        src=head["context"]
+        if src=="env":
+            t=os.environ.get("BOX_ACCESS_TOKEN")
+            if t: return t,src+":cached"
+        else:
+            p=os.path.expanduser(src); w=refuse(p)
+            if not w:
+                t=open(p).read().strip()
+                if t: return t,src+":cached"
+    return resolve_fresh()
 def main():
     if len(sys.argv)<2:
         print(pillar("cli","REFUSE","no-callee"),file=sys.stderr); return 2
