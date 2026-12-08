@@ -2,8 +2,8 @@
 """Thin edge watcher. Polls edge-inbox, runs new .py files, posts result to edge-results.
 Uses existing box_token_bridge for auth. Fail-closed. No token in results."""
 import os,sys,json,time,subprocess,urllib.request
-INBOX="445099305447"
-RESULTS="445096749138"
+INBOX="445104316282"
+RESULTS="445101143424"
 SEEN=os.path.expanduser("~/.local/share/box/edge-seen.json")
 def token():
     p=os.path.expanduser("~/.config/box/access_token")
