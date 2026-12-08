@@ -1,0 +1,43 @@
+﻿row_id,source,class,point,report,owner,state,seat,reach
+01,last_reply,context,clock,Miss statement stamped 1:16 PM EST 2026-12-08 America/New_York. This file filled on the 1:20 PM EST stamp of the next turn. No second clock call.,seat,stated,this_chat,n/a
+02,last_reply,context,developer_queue,No confirmed handoff from this seat into an engineer queue.,model,limit,this_chat,no
+03,last_reply,context,later_sitting,A new session keeps a thin pointer at best. The list is not a full body unless sealed.,model,limit,this_chat,no
+04,last_reply,context,screen_is_not_store,An unsaved editor and an unsealed chat fail the same way. The screen is not the store.,model,stated,this_chat,n/a
+05,last_reply,context,host,Host raspberrypi. User shepherd.,user_report,stated,pi5,not_reread
+06,last_reply,context,display,"Dell monitor. Two surfaces: a shell, and an editor that was not the shell.",user_report,stated,pi5,not_reread
+07,last_reply,context,seat_role,Pi 5 is the lieutenant. It does not get a second machine to absorb a wrong write.,model,stated,pi5,n/a
+08,last_reply,context,job,"Job not named at the start: ~/.config/box/access_token must be exactly 32 bytes, mode 600, secret never echoed.",model,miss,pi5,n/a
+09,last_reply,context,path_absent,~/.box/access_token was absent.,user_report,stated,pi5,not_reread
+10,last_reply,context,path_absent,~/.local/share/box/access_token was absent.,user_report,stated,pi5,not_reread
+11,last_reply,context,path_present,~/.config/box/access_token was the path that existed.,user_report,stated,pi5,not_reread
+12,last_reply,machine,stat_0,"stat reported size 0, mode 600.",user_report,stated,pi5,not_reread
+13,last_reply,machine,stat_100,"A later paste path reported size 100, mode 600.",user_report,stated,pi5,not_reread
+14,last_reply,machine,xsel_0,xsel -b returned 0 bytes after a triple-click and Ctrl-C.,user_report,stated,pi5,not_reread
+15,last_reply,machine,xclip_absent,xclip is not installed. Check returned clip NO and prim NO.,user_report,stated,pi5,not_reread
+16,last_reply,machine,nofile,Extractor aimed at ~/token_line_tmp returned NOFILE.,user_report,stated,pi5,not_reread
+17,last_reply,machine,replaced,"User said that file had still been there, and that he replaced it.",user_report,stated,pi5,not_reread
+18,last_reply,model_miss,dead_path,Kept issuing clipboard steps after that channel had already returned 0.,model,miss,this_chat,n/a
+19,last_reply,model_miss,goal_late,Did not say up front: 32 bytes or stop.,model,miss,this_chat,n/a
+20,last_reply,model_miss,one_buffer,Treated editor Copy and xsel -b as one buffer. They were not.,model,miss,this_chat,n/a
+21,last_reply,model_miss,reader_early,Ran a reader before the file existed at the path that was named.,model,miss,this_chat,n/a
+22,last_reply,gate,length,"When len was not 32, the guarded write did not run.",user_gate,held,pi5,not_reread
+23,last_reply,gate,secret,The secret was not pasted into this chat.,user_gate,held,this_chat,yes
+24,last_reply,gate,size_100,A 100-byte file is not a valid token file.,model,stated,pi5,not_reread
+25,last_reply,gate,fail_closed,Fail-closed held where the check was actually in the command.,user_gate,held,pi5,not_reread
+26,last_reply,engineer,not_the_defect,The defect is not that the user mis-pasted.,model,stated,this_chat,n/a
+27,last_reply,engineer,the_defect,"The defect is an assistant that stays on a dead I/O path, compresses the goal, and assumes one clipboard.",model,stated,this_chat,n/a
+28,last_reply,engineer,three_stores,"On this desktop the selection buffer, the clipboard buffer, and the unsaved editor are three stores.",model,stated,pi5,not_reread
+29,last_reply,engineer,false_success,One of those stores can report success and hold nothing.,model,stated,pi5,n/a
+30,last_reply,engineer,length_is_the_instrument,A length check does not trust the widget that says Copied.,model,stated,this_chat,n/a
+31,this_fill,access,operating_seat,"This fill is written from the Grok Build sandbox at /workspace. Not from the Pi 5, not from the A15, not from the phone.",seat,verified,sandbox,yes
+32,this_fill,access,phone_excel,User stated the phone has Excel. This seat cannot read the phone over Wi-Fi or Bluetooth. Not probed.,user_stated,not_verified,phone,no
+33,this_fill,access,a15_excel,User stated the ASUS A15 has Excel. This seat cannot read the A15 disk over Wi-Fi or Bluetooth. Not probed.,user_stated,not_verified,a15,no
+34,this_fill,access,wifi,Wi-Fi is not a read path from this seat into phone Excel or A15 Excel.,seat,verified,sandbox,no
+35,this_fill,access,bluetooth,Bluetooth is not a read path from this seat into the phone or the A15.,seat,verified,sandbox,no
+36,this_fill,access,pi5_now,This seat cannot see the Pi 5 filesystem this turn. Earlier sizes stay user-reported.,seat,verified,sandbox,no
+37,this_fill,access,github_tool,GitHub create-or-update and push-files tools answered this turn. A copy is sent to GitTim2Day/Grok-Build-Core on main. Outcome is not stored inside this file.,seat,tool_listed,github,connected
+38,this_fill,access,box_tool,Box upload_file answered this turn and accepts csv. A copy is sent to Box root. Outcome is not stored inside this file.,seat,tool_listed,box,connected
+39,this_fill,access,not_used,"Gmail, Notion, Drive, and Vercel were not written. Linear stays parked. This is not a MAM.",seat,held,sandbox,n/a
+40,this_fill,limit,no_secret,This file has no token and no token prefix.,model,held,sandbox,yes
+41,this_fill,limit,local_sibling,artifacts/SESSION_PATTERN_MAP_2026-12-08_BOX_TOKEN_RESTORE_HOLD.md is already on this disk. This CSV does not replace it. That file was not re-audited this turn.,seat,seen,sandbox,yes
+42,user_terminal,machine,find_182,User find reported /home/shepherd/token_line_tmp.txt at 182 bytes. Not in the 1:16 PM reply. Not re-read this turn.,user_report,stated,pi5,not_reread
