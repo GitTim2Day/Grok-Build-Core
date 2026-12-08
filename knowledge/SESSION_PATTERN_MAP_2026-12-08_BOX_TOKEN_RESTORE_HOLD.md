@@ -3,9 +3,6 @@
 Stamp: 2026-12-08T13:08:41-05:00 America/New_York
 Sibling of prior Box upload and private-connecter maps. Not a merge.
 Six-pillar: content · context · data · time · semantics · validation
-Ledger: 1a256d8791a9fab0
-SHA-256: 9dc1731b4d7846bff1123a97cfde6db79aa75749ea21fd4aeb321efc87fba149
-Size: 2478
 
 ## HIT
 
