@@ -1,0 +1,9 @@
+item,id,note
+edge-inbox,445394601501,account root
+edge-results,445395627630,account root, no test file yet
+My Box Notes,445072532549,was the only root folder
+shepherd-box-write-ok.txt,2642159687997,in My Box Notes
+shepherd-edge-inbox-ok.txt,2642163301230,in edge-inbox
+box-folders-2026-12-08.txt,2642180019892,in edge-inbox, size 50
+retired-old-inbox,445099305447,HTTP 404 on this token
+box-developer-user-id,53717200060,Box-bridge, no token stored
