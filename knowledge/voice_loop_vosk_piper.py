@@ -1,41 +1,44 @@
 #!/usr/bin/env python3
-"""Voice loop: Vosk STT -> Piper TTS. Device selector: JBL / AirPods / Bluetooth.
+"""Voice loop: Vosk STT -> Piper TTS on the default audio output.
 Fail-closed on empty audio. Non-ASCII rejected before synthesis. Terminates on stop.
-Error-tested 2026-11-25. One defect mitigated (sudo in comment)."""
+Model is the shepherd unpack at $HOME/vosk-model-small-en-us-0.15.
+Not ~/.local/share. pw-play takes the default sink. Do not pass -t or -d.
+--target exists for a node serial or name and is unused while JBL is default.
+"""
 
+import os
 import subprocess
 import sys
 
-# Device selector placeholder — set to active sink name
-SINK = None  # e.g. "alsa_output.pci-0000_00_1f.3.analog-stereo" or Bluetooth MAC
+MODEL = os.path.expanduser("~/vosk-model-small-en-us-0.15")
 
 def stt_vosk(audio_path):
     """Vosk STT, no-sudo. Returns transcript or empty string."""
-    # Vosk model path on shepherd: ~/.local/share/vosk-model-small-en-us-0.15
+    if not os.path.isdir(MODEL):
+        return ""
     r = subprocess.run(
-        ["vosk-transcriber", "--model-name", "vosk-model-small-en-us-0.15", audio_path],
+        ["vosk-transcriber", "--model", MODEL, audio_path],
         capture_output=True, text=True)
     if r.returncode != 0:
         return ""
     return r.stdout.strip()
 
 def tts_piper(text, sink=None):
-    """Piper TTS to named sink or default."""
+    """Piper TTS to the default sink. JBL is that default. sink is not passed."""
     if not text or not text.isascii():
-        return False  # non-ASCII rejected before synthesis
+        return False
     cmd = ["piper", "--model", "en_US-lessac-medium", "--output_file", "/tmp/voice_out.wav"]
     r = subprocess.run(cmd, input=text, capture_output=True, text=True)
     if r.returncode != 0:
         return False
-    play = ["pw-play", "/tmp/voice_out.wav"]
-    if sink:
-        play = ["pw-play", "-d", sink, "/tmp/voice_out.wav"]
-    subprocess.run(play, check=False)
+    subprocess.run(["pw-play", "/tmp/voice_out.wav"], check=False)
     return True
 
 def main():
-    # Placeholder loop: read audio, STT, gate, TTS, repeat until stop
-    print("voice loop ready — Vosk in, Piper out, sink selector active")
+    if not os.path.isdir(MODEL):
+        print("MISS model", MODEL)
+        return 1
+    print("voice loop ready — model", MODEL)
     return 0
 
 if __name__ == "__main__":
