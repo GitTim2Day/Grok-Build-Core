@@ -25,3 +25,29 @@ Cheapest actuator first (ENVY 4500 Wi-Fi print test), then hook edges across ste
 Gmail ledger hop, GitHub this file, Notion session-maps child, Box root. Drive gap open.
 
 Pointer skill: session-map-2026-12-11-cube-matrix-axis3
+
+---
+
+## CORRECTION ROW 2026-12-11T14:35:00-05:00
+
+Three items from the sitting were dropped from the seal. Restored here.
+
+### 1. EIGHT-STEP VOSK-WHISPER DISPATCH MAPPING
+- Step 1 Vosk ear — confidence bar GOSUB 1000 (Dec 6), wake subagent, audio-route.bas live on Shepherd
+- Step 2 Validation — KBLD9 eight-case pre-filter, ExactCut 32/32
+- Step 3 Send — connecter-gmail, two proven hops
+- Step 4-5 KBLD9 both sides of CSV + SQLite overflow valve (CSVSONL sealed)
+- Step 6 Hooks — local_seal.py pattern (file-watching, not voice)
+- Step 7 Whisper tiny/base Q4 — NEVER BUILT ON PI 5. Next earn.
+- Step 8 Grok cloud fallback — this seat, gated, no validation needed
+
+### 2. FOUR CHEAP-COPIES DEPENDENCY ORDER (A34-A37, all PENDING, A09 pattern)
+1. Boot check (A08 seal-check adjacent, runs every sitting)
+2. OCR
+3. Gmail hop
+4. Brain control LAST (waits on A08 and A09 Pi results)
+
+### 3. A34-A37 ITEM REFERENCES
+Four queued cheap-copies of the A09 KBL Phase 1 pattern. A08 seal-check and A09 KBL Phase 1 remain Pi-unverified, run order unchanged. Both refuse protected paths, carry X31 5000-char guard, no sudo.
+
+Pointer skill: session-map-2026-12-11-cube-matrix-axis3-correction
