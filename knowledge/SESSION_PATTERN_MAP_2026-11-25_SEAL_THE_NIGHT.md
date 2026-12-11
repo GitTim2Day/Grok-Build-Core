@@ -18,6 +18,15 @@ Trial run of the nightly seal keyword. First execution.
 - Seal-the-night keyword trial: good night -> check seal status -> ask -> yes closes
 - Local-seal sub-agent queued for daily routine pending explicit automation approval (Nov 24 rule: automation last option, explicit permission, pay in advance)
 
+## CLOSURE_PASS ATTACHMENT (2026-12-11)
+On goodnight keyword, after MAM seal completes, run CLOSURE_PASS automatically:
+1. Open items with no resolution row — dated re-park or closure row required.
+2. Shelf pairs where pointer and body disagree — flag, resolve or re-park.
+3. Validated claims with no act-layer consumer — log as hollow cell in cube.
+Cube map (SESSION_PATTERN_MAP_2026-12-11_CUBE) is the index CLOSURE_PASS reads.
+GOSUB CLOSURE_PASS lives in brain_control.bas. Pointer skill session-map-2026-12-11-closure-pass-goodnight.
+Nothing stays in limbo — every open item gets a dated row.
+
 ## Opens
 - Drive gap: user-owned
 - now_ny placeholder: wire shepherd system clock
