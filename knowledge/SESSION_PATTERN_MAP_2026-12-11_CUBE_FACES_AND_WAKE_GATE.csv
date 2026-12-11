@@ -1,0 +1,20 @@
+record,side,place,degree,count,links,deep,labels
+degree,4,corner,3,8,144,0,
+degree,4,edge,4,24,144,0,
+degree,4,face,5,24,144,0,
+degree,4,interior,6,8,144,0,
+degree,8,corner,3,8,1344,64,
+degree,8,edge,4,72,1344,64,
+degree,8,face,5,216,1344,64,
+degree,8,interior,6,216,1344,64,
+face,4,bottom,,,,,"1 4 13 16"
+face,4,top,,,,,"49 52 61 64"
+face,4,left,,,,,"1 13 49 61"
+face,4,right,,,,,"4 16 52 64"
+face,4,front,,,,,"1 4 49 52"
+face,4,back,,,,,"13 16 61 64"
+source,wake,1a25d93e2cda5a7b,,,,,heard == args.wake
+source,contract,9cf2c0414e015687a4b836b7b7176194dc7879abd7ae590db76bad2f56a37a5b,,,,,6451
+source,engine,d4f13508ee5e0e3f6372b016aa6a7ab967df3298d56e040677e128f9652b1f4c,,,,,37095
+source,python,6c84f1b1765a6018b518c661154e200df4b74ee7a2b507d3465d7a9635fe0344,,,,,32689
+source,bench,395ecbc68ff55c27d3004579bab3f3b97694e03ac706023bf396474f5af621e6,,,,,25697
