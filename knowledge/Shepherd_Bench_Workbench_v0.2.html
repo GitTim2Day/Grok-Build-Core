@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Shepherd Bench Workbench</title>
+<style>
+:root{color-scheme:light;--ink:#172724;--muted:#5f716d;--edge:#dce5e1;--paper:#f5f7f5;--white:#fff;--green:#13674e;--green2:#e1f2e9;--amber:#8a5918;--red:#a73636}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#12382e;color:white;padding:22px clamp(18px,5vw,70px);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:24px;letter-spacing:-.6px;margin:0}header p{margin:4px 0 0;color:#bedbd0;font-size:13px}.mode{padding:7px 12px;border:1px solid #759e8c;border-radius:6px;font-size:12px;letter-spacing:.5px}.shell{max-width:1300px;margin:auto;padding:25px clamp(12px,3.5vw,38px) 45px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.toolbar .spacer{flex:1}.status{font-size:13px;color:var(--muted)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--edge);border-radius:7px;padding:9px 14px;background:white;color:var(--ink);font-weight:600}button:hover{border-color:#7eab99}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--green);color:white;border-color:var(--green)}.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:20px}.panel{background:white;border:1px solid var(--edge);border-radius:11px;padding:20px;min-width:0}.sidebar{align-self:start}.sidebar h2{font-size:14px;margin:0 0 12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.specBtn{width:100%;text-align:left;margin:0 0 7px;padding:12px;display:block;background:white;font-weight:600}.specBtn small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.specBtn.active{background:var(--green2);border-color:#80b29b;color:#15523d}h2{font-size:22px;margin:0 0 7px;letter-spacing:-.4px}h3{font-size:16px;margin:20px 0 8px}.sub{margin:0 0 16px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.metric{background:white;border:1px solid var(--edge);padding:12px 16px;border-radius:9px}.metric small{color:var(--muted);display:block}.metric strong{font-size:25px;font-weight:650}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--edge);margin-bottom:20px;flex-wrap:wrap}.tabs button{border:none;border-radius:0;padding:10px 13px;background:transparent;color:var(--muted)}.tabs button.active{border-bottom:3px solid var(--green);color:var(--green)}.notice{padding:12px 14px;background:#f5f8f6;border:1px solid var(--edge);border-radius:7px;margin:10px 0;font-size:13px;color:var(--muted)}.warning{background:#fff8e9;border-color:#e8d3aa;color:#79521c}.badge{display:inline-block;padding:3px 8px;border-radius:5px;background:#eef0ef;font-size:12px;font-weight:700;white-space:nowrap}.PASS{background:var(--green2);color:var(--green)}.FAIL{background:#fce7e6;color:var(--red)}.PENDING{background:#fff0d7;color:var(--amber)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--edge);vertical-align:top}th{font-size:12px;letter-spacing:.3px;color:var(--muted);font-weight:650}label{display:block;font-size:13px;font-weight:650;margin:13px 0 5px}input,select,textarea{width:100%;border:1px solid #c7d4cd;border-radius:6px;background:white;color:var(--ink);padding:9px 10px}textarea{min-height:85px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;font-size:12px}.pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.empty{padding:32px 12px;text-align:center;color:var(--muted)}footer{color:var(--muted);font-size:12px;margin-top:20px}.caseInput{min-width:140px}details{border-bottom:1px solid var(--edge);padding:12px 0}summary{cursor:pointer;font-weight:650}#message{white-space:pre-wrap;overflow-wrap:anywhere}a{color:var(--green)}@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{padding:14px}.cards{gap:6px}.metric{padding:9px}.metric strong{font-size:21px}.panel{padding:15px}.grid2{grid-template-columns:1fr}header{padding:17px}.tabs button{font-size:13px;padding:8px 9px}}
+</style>
+</head><body>
+<header><div><h1>Shepherd Bench Workbench</h1><p>Define · observe · compare · preserve</p></div><div class="mode">OFFLINE / MANUAL EVIDENCE</div></header>
+<main class="shell">
+<div class="toolbar"><span id="clock" class="status"></span><span class="spacer"></span><button id="verify">Verify scratch</button><button id="exportJsonl">Download JSONL</button><button id="exportTail">Download tail</button></div>
+<div class="toolbar"><button id="pickJsonl">Choose JSONL</button><button id="pickTail">Choose tail</button><button id="checkLoad" class="primary">Check and load</button><span id="pickStatus" class="status">No preserved files chosen.</span><input id="jsonlFile" type="file" accept=".jsonl,text/plain" hidden><input id="tailFile" type="file" accept=".tail,.txt,text/plain" hidden></div>
+<div id="message" role="status" aria-live="polite" hidden class="notice"></div>
+<div class="cards"><div class="metric"><small>Test definitions</small><strong id="countSpecs">—</strong></div><div class="metric"><small>Recorded attempts</small><strong id="countRuns">—</strong></div><div class="metric"><small>Passing attempts</small><strong id="countPass">—</strong></div></div>
+<div class="layout"><aside class="panel sidebar"><h2>Test library</h2><div id="specList"></div><button id="newSpec" class="primary" style="width:100%;margin-top:8px">+ Define a test</button><div class="notice">Definitions are immutable after they are appended. A later change is a new definition. The library starts empty.</div></aside>
+<section class="panel" id="work" aria-label="Workbench"><div class="tabs" role="navigation" id="tabs"><button data-tab="definition">Definition</button><button data-tab="record">Record attempt</button><button data-tab="compare">Compare</button><button data-tab="ledger">Evidence ledger</button></div><div id="view"></div></section></div>
+<footer>v0.2 · No hardware, no network, no CONNECTER. Hashing is plain JavaScript, so a file:// page can hash. Browser scratch is not preservation. A download offer is not a saved file. Keep the tail file apart from the JSONL. Original v0.1 archive SHA-256 496997e868dc0195db292f0defe51abcab3e2afb11734d4bd5e69b45c1f31ca1 (20843 bytes). This file is not that archive.</footer>
+</main>
+<script>
+'use strict';
+/*PURE_START*/
+const ShepherdBenchPure = (() => {
+  const GENESIS_TEXT = "SHEPHERD_BENCH|v0.1|genesis";
+  const SHA256_EMPTY = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+  const SHA256_ABC = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+  const HEX64 = /^[0-9a-f]{64}$/;
+  const NY_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})\.(\d{3})([+-]\d{2}:\d{2})$/;
+  const UTC_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})\.(\d{3})Z$/;
+  const RECORD_KEYS = ["hash", "kind", "ny", "payload", "prev", "seq", "utc"];
+  const DEF_KEYS = ["cases", "equipment", "procedure", "source", "title", "version"];
+  const ATTEMPT_KEYS = ["environment", "evidence", "notes", "observed", "specId", "verdict"];
+  const COMPARE_KEYS = ["attemptHashes", "attemptSeqs", "specId"];
+
+  function rotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
+  function sha256Bytes(bytes) {
+    const K = new Uint32Array([
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ]);
+    const n = bytes.length;
+    const bitHi = Math.floor(n / 0x20000000) >>> 0;
+    const bitLo = (n * 8) >>> 0;
+    const pad = (64 - ((n + 9) % 64)) % 64;
+    const buf = new Uint8Array(n + 1 + pad + 8);
+    buf.set(bytes);
+    buf[n] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(buf.length - 8, bitHi);
+    dv.setUint32(buf.length - 4, bitLo);
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+    for (let i = 0; i < buf.length; i += 64) {
+      for (let t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4);
+      for (let t = 16; t < 64; t++) {
+        const x15 = w[t - 15], x2 = w[t - 2];
+        const s0 = (rotr(x15, 7) ^ rotr(x15, 18) ^ (x15 >>> 3)) >>> 0;
+        const s1 = (rotr(x2, 17) ^ rotr(x2, 19) ^ (x2 >>> 10)) >>> 0;
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let t = 0; t < 64; t++) {
+        const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+        const ch = ((e & f) ^ (~e & g)) >>> 0;
+        const t1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+        const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+        const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map(x => x.toString(16).padStart(8, "0")).join("");
+  }
+  function assertWellFormed(s) {
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c >= 0xD800 && c <= 0xDBFF) {
+        const n = s.charCodeAt(i + 1);
+        if (!(n >= 0xDC00 && n <= 0xDFFF)) throw Error("Lone surrogate.");
+        i++;
+      } else if (c >= 0xDC00 && c <= 0xDFFF) throw Error("Lone surrogate.");
+    }
+  }
+  function sha256Text(s) {
+    assertWellFormed(s);
+    return sha256Bytes(new TextEncoder().encode(s));
+  }
+  function canonical(v) {
+    if (typeof v === "string") { assertWellFormed(v); return JSON.stringify(v); }
+    if (typeof v === "number") {
+      if (!Number.isInteger(v) || v < 0 || !Number.isSafeInteger(v)) throw Error("Only non-negative integers are canonical.");
+      return JSON.stringify(v);
+    }
+    if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+    if (v && typeof v === "object") {
+      const keys = Object.keys(v).sort();
+      return "{" + keys.map(k => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}";
+    }
+    throw Error("Value cannot be canonical.");
+  }
+  function nyFromDate(date) {
+    if (!(date instanceof Date) || !Number.isFinite(date.getTime())) throw Error("Bad instant.");
+    const dtf = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+      hourCycle: "h23",
+      timeZoneName: "longOffset"
+    });
+    const p = {};
+    for (const part of dtf.formatToParts(date)) p[part.type] = part.value;
+    if (!/^\d{2}$/.test(p.hour || "") || p.hour === "24") throw Error("Clock hour refused.");
+    const zm = /^GMT([+-]\d{2}:\d{2})$/.exec(p.timeZoneName || "");
+    if (!zm) throw Error("New York offset unavailable.");
+    const ms = String(date.getMilliseconds()).padStart(3, "0");
+    return p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute + ":" + p.second + "." + ms + zm[1];
+  }
+  function utcFromDate(date) {
+    if (!(date instanceof Date) || !Number.isFinite(date.getTime())) throw Error("Bad instant.");
+    const s = date.toISOString();
+    if (!UTC_RE.test(s)) throw Error("UTC form refused.");
+    return s;
+  }
+  function sameInstant(ny, utc) {
+    if (typeof ny !== "string" || typeof utc !== "string" || !NY_RE.test(ny) || !UTC_RE.test(utc)) return false;
+    const ms = Date.parse(utc);
+    const msNy = Date.parse(ny);
+    if (!Number.isFinite(ms) || ms !== msNy) return false;
+    const date = new Date(ms);
+    return nyFromDate(date) === ny && utcFromDate(date) === utc;
+  }
+  function keysExact(obj, keys) {
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw Error("Record shape refused.");
+    const got = Object.keys(obj).sort();
+    const exp = keys.slice().sort();
+    if (got.length !== exp.length || got.some((k, i) => k !== exp[i])) throw Error("Unexpected fields.");
+  }
+  function hex64(s) { return typeof s === "string" && HEX64.test(s); }
+  function verdict(cases, observed) {
+    if (observed.some((x, i) => x !== "" && x !== cases[i][1])) return "FAIL";
+    if (observed.some(x => x === "")) return "PENDING";
+    return "PASS";
+  }
+  function validateDef(d) {
+    keysExact(d, DEF_KEYS);
+    if (!["title", "version", "equipment", "procedure", "source"].every(k => typeof d[k] === "string" && d[k].trim())) throw Error("Invalid test definition.");
+    if (!Array.isArray(d.cases) || d.cases.length < 1 || d.cases.length > 100) throw Error("Invalid test definition.");
+    if (d.cases.some(c => !Array.isArray(c) || c.length !== 2 || c.some(s => typeof s !== "string" || !s.trim()))) throw Error("Invalid test definition.");
+  }
+  function verifyLedger(L) {
+    if (!Array.isArray(L)) throw Error("Ledger must be an array.");
+    let prev = GENESIS;
+    const defs = new Map();
+    for (let i = 0; i < L.length; i++) {
+      const r = L[i];
+      keysExact(r, RECORD_KEYS);
+      if (!Number.isInteger(r.seq) || r.seq !== i + 1 || !hex64(r.prev) || r.prev !== prev || !hex64(r.hash)) throw Error("Invalid record at " + (i + 1));
+      if (!sameInstant(r.ny, r.utc)) throw Error("Timestamp mismatch at " + (i + 1));
+      if (!["definition", "attempt", "compare"].includes(r.kind)) throw Error("Invalid record at " + (i + 1));
+      const body = { seq: r.seq, ny: r.ny, utc: r.utc, kind: r.kind, prev: r.prev, payload: r.payload };
+      if (sha256Text(canonical(body)) !== r.hash) throw Error("SHA-256 mismatch at record " + (i + 1));
+      if (r.kind === "definition") {
+        validateDef(r.payload);
+        defs.set(r.hash, r.payload);
+      } else if (r.kind === "attempt") {
+        const p = r.payload;
+        keysExact(p, ATTEMPT_KEYS);
+        const d = defs.get(p.specId);
+        if (!hex64(p.specId) || !d) throw Error("Invalid attempt at " + (i + 1));
+        if (!["environment", "evidence"].every(k => typeof p[k] === "string" && p[k].trim())) throw Error("Invalid attempt at " + (i + 1));
+        if (typeof p.notes !== "string") throw Error("Invalid attempt at " + (i + 1));
+        if (!Array.isArray(p.observed) || p.observed.length !== d.cases.length || p.observed.some(x => typeof x !== "string")) throw Error("Invalid attempt at " + (i + 1));
+        if (p.verdict !== verdict(d.cases, p.observed)) throw Error("Invalid attempt at " + (i + 1));
+      } else {
+        const p = r.payload;
+        keysExact(p, COMPARE_KEYS);
+        const d = defs.get(p.specId);
+        if (!hex64(p.specId) || !d) throw Error("Invalid comparison at " + (i + 1));
+        if (!Array.isArray(p.attemptSeqs) || !Array.isArray(p.attemptHashes) || p.attemptSeqs.length < 1 || p.attemptSeqs.length !== p.attemptHashes.length) throw Error("Invalid comparison at " + (i + 1));
+        let last = 0;
+        for (let j = 0; j < p.attemptSeqs.length; j++) {
+          const seq = p.attemptSeqs[j];
+          const hash = p.attemptHashes[j];
+          if (!Number.isInteger(seq) || seq <= last || seq > i || !hex64(hash)) throw Error("Invalid comparison at " + (i + 1));
+          const prior = L[seq - 1];
+          if (!prior || prior.kind !== "attempt" || prior.hash !== hash || prior.payload.specId !== p.specId) throw Error("Invalid comparison at " + (i + 1));
+          last = seq;
+        }
+      }
+      prev = r.hash;
+    }
+    return prev;
+  }
+  function makeRecord(kind, payload, prior, date) {
+    const body = {
+      seq: prior.length + 1,
+      ny: nyFromDate(date),
+      utc: utcFromDate(date),
+      kind,
+      prev: prior.length ? prior[prior.length - 1].hash : GENESIS,
+      payload
+    };
+    if (!sameInstant(body.ny, body.utc)) throw Error("Timestamp fields do not name one New York instant.");
+    const hash = sha256Text(canonical(body));
+    return { seq: body.seq, ny: body.ny, utc: body.utc, kind: body.kind, prev: body.prev, payload: body.payload, hash };
+  }
+  function rowLine(record) { return canonical(record) + "\n"; }
+  function ledgerText(records) { return records.map(rowLine).join(""); }
+  function tailLine(records) {
+    const head = records.length ? records[records.length - 1].hash : GENESIS;
+    return "SHEPHERD_BENCH|v0.1|tail|" + String(records.length) + "|" + head + "\n";
+  }
+  function parseJsonl(text) {
+    if (typeof text !== "string") throw Error("JSONL refused.");
+    if (text === "") return [];
+    if (text.includes("\r")) throw Error("CR is not allowed.");
+    if (!text.endsWith("\n")) throw Error("JSONL must end with LF.");
+    const lines = text.slice(0, -1).split("\n");
+    return lines.map((line, i) => {
+      if (line === "") throw Error("Empty JSONL line at " + (i + 1));
+      let rec;
+      try { rec = JSON.parse(line); } catch (e) { throw Error("Invalid JSON at row " + (i + 1)); }
+      if (canonical(rec) !== line) throw Error("Row " + (i + 1) + " is not canonical.");
+      return rec;
+    });
+  }
+  function selfCheck() {
+    if (sha256Text("") !== SHA256_EMPTY) throw Error("SHA-256 self-check failed on empty.");
+    if (sha256Text("abc") !== SHA256_ABC) throw Error("SHA-256 self-check failed on abc.");
+    return true;
+  }
+  const GENESIS = sha256Text(GENESIS_TEXT);
+  return {
+    GENESIS_TEXT, GENESIS, SHA256_EMPTY, SHA256_ABC,
+    sha256Text, canonical, nyFromDate, utcFromDate, sameInstant,
+    verifyLedger, makeRecord, rowLine, ledgerText, tailLine, parseJsonl, selfCheck, verdict, validateDef
+  };
+})();
+/*PURE_END*/
+const P = ShepherdBenchPure;
+const STORE = "shepherd-bench-v0.2";
+const $ = id => document.getElementById(id);
+const h = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&","<":"<",">":">","\"":""","'":"&#39;"}[c]));
+let ledger = [], selected = "", tab = "definition", busy = false, blocked = false;
+let chosenJsonl = null, chosenTail = null;
+function specs() { return ledger.filter(x => x.kind === "definition").map(x => ({ ...x.payload, id: x.hash })); }
+function runs(id) { return ledger.filter(x => x.kind === "attempt" && (!id || x.payload.specId === id)); }
+function compares(id) { return ledger.filter(x => x.kind === "compare" && (!id || x.payload.specId === id)); }
+function scratchText() { return P.ledgerText(ledger); }
+function persist(records) {
+  const text = P.ledgerText(records);
+  localStorage.setItem(STORE, text);
+  ledger = records;
+}
+function offerDownload(filename, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/octet-stream" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function say(s, err = false) {
+  $("message").hidden = false;
+  $("message").className = "notice" + (err ? " warning" : "");
+  $("message").textContent = s;
+}
+function action(fn) {
+  if (busy || blocked) return;
+  busy = true;
+  try { fn(); } catch (e) { say(e.message, true); } finally { busy = false; }
+}
+function badge(v) { return '<span class="badge ' + h(v) + '">' + h(v) + "</span>"; }
+function pickStatus() {
+  $("pickStatus").textContent = "JSONL: " + (chosenJsonl ? chosenJsonl.name : "not chosen") + " · tail: " + (chosenTail ? chosenTail.name : "not chosen");
+}
+function render() {
+  const ds = specs(), rs = runs();
+  if (!ds.some(d => d.id === selected)) selected = ds[0] ? ds[0].id : "";
+  $("countSpecs").textContent = ds.length;
+  $("countRuns").textContent = rs.length;
+  $("countPass").textContent = rs.filter(r => r.payload.verdict === "PASS").length;
+  $("specList").innerHTML = ds.map(d => '<button class="specBtn ' + (selected === d.id ? "active" : "") + '" data-id="' + h(d.id) + '">' + h(d.title) + "<small>" + h(d.version) + " · " + runs(d.id).length + " attempt(s)</small></button>").join("");
+  document.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { selected = b.dataset.id; tab = "definition"; render(); });
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  const d = ds.find(item => item.id === selected);
+  if (tab === "new") { showNew(); return; }
+  if (tab === "ledger") { showLedger(); return; }
+  if (!d) { $("view").textContent = "Ledger is empty. Define a test to start. No example definitions are loaded."; return; }
+  if (tab === "definition") showDef(d);
+  else if (tab === "record") showRecord(d);
+  else showCompare(d);
+}
+const intro = d => "<h2>" + h(d.title) + "</h2><p class=\"sub\">" + h(d.version) + "</p>";
+function showDef(d) {
+  $("view").innerHTML = intro(d) + '<div class="notice">' + h(d.source) + "</div><h3>Equipment / configuration</h3><p class=\"pre\">" + h(d.equipment) + "</p><h3>Procedure</h3><p class=\"pre\">" + h(d.procedure) + "</p><h3>Expected results</h3><div class=\"tablewrap\"><table><thead><tr><th>Input / case</th><th>Exact expected observation</th></tr></thead><tbody>" + d.cases.map(c => "<tr><td>" + h(c[0]) + "</td><td class=\"mono\">" + h(c[1]) + "</td></tr>").join("") + "</tbody></table></div><p class=\"mono\">Definition SHA-256: " + h(d.id) + "</p><div class=\"actions\"><button class=\"primary\" id=\"goRecord\">Record an attempt</button><button id=\"copyDef\">Define successor</button></div>";
+  $("goRecord").onclick = () => { tab = "record"; render(); };
+  $("copyDef").onclick = () => { tab = "new"; showNew(d); };
+}
+function showNew(d = {}) {
+  $("view").innerHTML = '<h2>Define a bench test</h2><p class="sub">A new immutable definition. No test will run.</p><form id="defForm"><div class="grid2"><div><label for="title">Test title</label><input id="title" required value="' + h(d.title) + '"></div><div><label for="version">Version / revision</label><input id="version" required placeholder="R3.2 rev 1"></div></div><label for="equipment">Equipment and configuration</label><textarea id="equipment" required>' + h(d.equipment) + '</textarea><label for="procedure">Procedure / manual commands</label><textarea id="procedure" required>' + h(d.procedure) + '</textarea><label for="source">Source / provenance</label><textarea id="source" required>' + h(d.id ? "Successor of SHA-256 " + d.id : "") + '</textarea><label for="cases">Cases (one per line: input | exact expected observation)</label><textarea id="cases" required placeholder="22/7 at 6 places | 3.142857">' + h(d.cases ? d.cases.map(c => c.join(" | ")).join("\n") : "") + '</textarea><div class="actions"><button class="primary" type="submit">Append definition</button><button type="button" id="cancel">Cancel</button></div></form>';
+  $("cancel").onclick = () => { tab = "definition"; render(); };
+  $("defForm").onsubmit = e => {
+    e.preventDefault();
+    action(() => {
+      const cases = $("cases").value.split(/\r?\n/).filter(x => x.trim()).map(x => x.split("|").map(part => part.trim()));
+      const payload = { title: $("title").value.trim(), version: $("version").value.trim(), equipment: $("equipment").value.trim(), procedure: $("procedure").value.trim(), source: $("source").value.trim(), cases };
+      P.validateDef(payload);
+      const rec = commit("definition", payload);
+      selected = rec.hash;
+      tab = "definition";
+      render();
+      say("Definition appended in scratch. Download offered for row " + rec.seq + ". A download offer is not a saved file. No test was executed.");
+    });
+  };
+}
+function showRecord(d) {
+  $("view").innerHTML = intro(d) + '<div class="notice warning">Manual observations only. Blank results remain PENDING. A difference from the exact expected text produces FAIL. Matching all cases produces PASS for this recorded attempt, not a hardware certification.</div><form id="runForm"><label for="environment">Actual hardware / software / configuration</label><textarea id="environment" required placeholder="Device, version, source hash, settings, instrument floor"></textarea><label for="evidence">Evidence / source reference</label><textarea id="evidence" required placeholder="Terminal log or file reference, actual execution timestamp, observer"></textarea><div class="tablewrap"><table><thead><tr><th>Case</th><th>Expected</th><th>Actual observed text</th></tr></thead><tbody>' + d.cases.map((c, i) => "<tr><td>" + h(c[0]) + "</td><td class=\"mono\">" + h(c[1]) + "</td><td><input class=\"caseInput\" aria-label=\"Observation " + (i + 1) + "\" id=\"obs" + i + "\" placeholder=\"Not observed\"></td></tr>").join("") + '</tbody></table></div><label for="notes">Notes / limitations (optional)</label><textarea id="notes"></textarea><div class="actions"><button class="primary" type="submit">Append observation</button></div></form>';
+  $("runForm").onsubmit = e => {
+    e.preventDefault();
+    action(() => {
+      const payload = { specId: d.id, environment: $("environment").value.trim(), evidence: $("evidence").value.trim(), notes: $("notes").value, observed: d.cases.map((c, i) => $("obs" + i).value) };
+      payload.verdict = P.verdict(d.cases, payload.observed);
+      const rec = commit("attempt", payload);
+      tab = "compare";
+      render();
+      say("Observation appended in scratch. Download offered for row " + rec.seq + ". Recorded verdict: " + payload.verdict + ". A download offer is not a saved file.");
+    });
+  };
+}
+function showCompare(d) {
+  const rs = runs(d.id);
+  const cs = compares(d.id);
+  const table = !rs.length
+    ? '<div class="empty">No observations recorded. This test is PENDING. Nothing has been preserved as a comparison row.</div>'
+    : '<div class="tablewrap"><table><thead><tr><th>Case</th><th>Expected</th>' + rs.map(r => "<th>Attempt #" + r.seq + "<br>" + badge(r.payload.verdict) + "</th>").join("") + "</tr></thead><tbody>" + d.cases.map((c, i) => "<tr><td>" + h(c[0]) + "</td><td class=\"mono\">" + h(c[1]) + "</td>" + rs.map(r => "<td class=\"mono\">" + (r.payload.observed[i] === "" ? badge("PENDING") : h(r.payload.observed[i])) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>" + rs.map(r => "<details><summary>Attempt #" + r.seq + " · " + h(r.ny) + " · " + badge(r.payload.verdict) + "</summary><p><b>Configuration:</b> " + h(r.payload.environment) + "</p><p><b>Evidence:</b> " + h(r.payload.evidence) + "</p><p><b>Notes:</b> " + h(r.payload.notes) + "</p><p class=\"mono\">" + h(r.hash) + "</p></details>").join("");
+  const preserved = cs.length
+    ? cs.map(r => "<details><summary>Comparison row #" + r.seq + " · " + h(r.ny) + "</summary><p class=\"mono\">attempts " + h(r.payload.attemptSeqs.join(", ")) + "<br>" + h(r.hash) + "</p></details>").join("")
+    : '<div class="notice">No comparison row is preserved yet. The table is display only until you append one.</div>';
+  $("view").innerHTML = intro(d) + '<p class="sub">The table is display only. Append a comparison row to preserve this set.</p>' + table + preserved + '<div class="actions"><button class="primary" id="saveCompare"' + (rs.length ? "" : " disabled") + ">Append comparison row</button><button id=\"repeat\">Record another attempt</button></div>";
+  $("repeat").onclick = () => { tab = "record"; render(); };
+  if (rs.length) $("saveCompare").onclick = () => action(() => {
+    const payload = { specId: d.id, attemptSeqs: rs.map(r => r.seq), attemptHashes: rs.map(r => r.hash) };
+    const rec = commit("compare", payload);
+    render();
+    say("Comparison appended in scratch. Download offered for row " + rec.seq + ". A download offer is not a saved file. Download the tail separately and keep it apart.");
+  });
+}
+function showLedger() {
+  const head = ledger.length ? ledger[ledger.length - 1].hash : P.GENESIS;
+  $("view").innerHTML = '<h2>Evidence ledger</h2><p class="sub">Append-only rows. New York time with its offset is stored. UTC Z is checked against that same instant.</p><div class="notice">Scratch in this browser is not preservation. Each commit offers one JSONL row. The tail file is separate. Deleting ending rows without the matching tail must fail on the next check. A download offer does not mean a file was saved.</div><p class="mono">Genesis text: ' + h(P.GENESIS_TEXT) + "<br>Genesis SHA-256: " + h(P.GENESIS) + "<br>Head: " + h(head) + "<br>Tail line: " + h(P.tailLine(ledger).replace(/\n$/, "")) + "</p>" + ledger.map(r => "<details><summary>#" + r.seq + " · " + h(r.kind) + " · " + h(r.kind === "definition" ? r.payload.title : r.kind === "attempt" ? r.payload.verdict : "attempts " + r.payload.attemptSeqs.join(",")) + "</summary><p class=\"mono\">" + h(r.ny) + "<br>" + h(r.utc) + "<br>Previous: " + h(r.prev) + "<br>SHA-256: " + h(r.hash) + "</p><pre class=\"mono pre\">" + h(JSON.stringify(r.payload, null, 2)) + "</pre></details>").join("");
+}
+function commit(kind, payload) {
+  const saved = localStorage.getItem(STORE);
+  if ((saved ?? "") !== scratchText()) throw Error("Local scratch changed in another tab. Reload before appending.");
+  const rec = P.makeRecord(kind, payload, ledger, new Date());
+  const next = ledger.concat([rec]);
+  P.verifyLedger(next);
+  if ((localStorage.getItem(STORE) ?? "") !== (saved ?? "")) throw Error("Local scratch changed. Reload.");
+  persist(next);
+  offerDownload("shepherd-bench-row-" + String(rec.seq).padStart(4, "0") + ".jsonl", P.rowLine(rec));
+  return rec;
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+$("newSpec").onclick = () => { tab = "new"; render(); };
+$("verify").onclick = () => action(() => {
+  const saved = localStorage.getItem(STORE) ?? "";
+  if (saved !== scratchText()) throw Error("Local scratch differs from the loaded ledger. Reload.");
+  const parsed = P.parseJsonl(saved);
+  const head = P.verifyLedger(parsed);
+  if (P.ledgerText(parsed) !== saved) throw Error("Scratch text is not canonical.");
+  say("Scratch chain verified. Records: " + parsed.length + ". Head SHA-256: " + head + ". Scratch is not preservation. The tail file was not checked.");
+});
+$("exportJsonl").onclick = () => action(() => {
+  P.verifyLedger(ledger);
+  offerDownload("shepherd-bench-ledger.jsonl", P.ledgerText(ledger));
+  say("JSONL download offered (" + ledger.length + " rows). A download offer is not a saved file.");
+});
+$("exportTail").onclick = () => action(() => {
+  P.verifyLedger(ledger);
+  offerDownload("shepherd-bench-ledger.tail", P.tailLine(ledger));
+  say("Tail download offered. Keep it apart from the JSONL. A download offer is not a saved file.");
+});
+$("pickJsonl").onclick = () => $("jsonlFile").click();
+$("pickTail").onclick = () => $("tailFile").click();
+$("jsonlFile").onchange = () => action(() => {
+  const f = $("jsonlFile").files[0];
+  $("jsonlFile").value = "";
+  if (!f) return;
+  if (f.size > 20 * 1024 * 1024) throw Error("JSONL exceeds 20 MB.");
+  const reader = new FileReader();
+  reader.onload = () => { chosenJsonl = { name: f.name, text: String(reader.result) }; pickStatus(); };
+  reader.onerror = () => say("JSONL could not be read.", true);
+  reader.readAsText(f);
+});
+$("tailFile").onchange = () => action(() => {
+  const f = $("tailFile").files[0];
+  $("tailFile").value = "";
+  if (!f) return;
+  if (f.size > 1024) throw Error("Tail file is larger than 1024 bytes.");
+  const reader = new FileReader();
+  reader.onload = () => { chosenTail = { name: f.name, text: String(reader.result) }; pickStatus(); };
+  reader.onerror = () => say("Tail file could not be read.", true);
+  reader.readAsText(f);
+});
+$("checkLoad").onclick = () => action(() => {
+  if (!chosenJsonl || !chosenTail) throw Error("Choose both the JSONL and the tail file.");
+  const records = P.parseJsonl(chosenJsonl.text);
+  const head = P.verifyLedger(records);
+  if (chosenTail.text !== P.tailLine(records)) throw Error("Tail file does not match this JSONL. Shortening the ledger is refused.");
+  if (ledger.length > records.length || ledger.some((r, i) => r.hash !== records[i].hash)) throw Error("These files conflict with the scratch ledger. Existing rows will not be overwritten.");
+  const saved = localStorage.getItem(STORE) ?? "";
+  if (saved !== scratchText()) throw Error("Local scratch changed. Reload.");
+  persist(records);
+  render();
+  say("Checked and loaded " + records.length + " rows. Head SHA-256: " + head + ". This page cannot confirm the files remain saved on disk.");
+});
+function clock() {
+  try {
+    const now = new Date();
+    $("clock").textContent = P.nyFromDate(now) + " · " + P.utcFromDate(now);
+  } catch (e) {
+    $("clock").textContent = "Clock refused";
+  }
+}
+clock();
+setInterval(clock, 1000);
+try {
+  P.selfCheck();
+  const raw = localStorage.getItem(STORE);
+  if (raw !== null) {
+    const saved = P.parseJsonl(raw);
+    P.verifyLedger(saved);
+    if (P.ledgerText(saved) !== raw) throw Error("Scratch is not canonical.");
+    ledger = saved;
+  }
+  render();
+} catch (e) {
+  blocked = true;
+  say("Workbench locked: " + e.message + " Existing scratch has not been changed.", true);
+  document.querySelectorAll("button").forEach(b => b.disabled = true);
+}
+</script>
+</body></html>
