@@ -6,9 +6,6 @@ Zone: America/New_York
 Pointer: session-map-2026-12-20-exactcut-254-linked-pages
 Sibling of ExactCut string-path and BW BASIC wrap. Not a merge.
 This file seals the evaluation. It does not create the 42 pages or the reader.
-Ledger: 1a296bad57b6014e
-SHA-256: 3e2f1ac9a5f24caeb45b78a558496a3f409106986fea095ee026a202d93730c5
-Size: 1881
 
 ---
 
