@@ -1,0 +1,15 @@
+record_type,name,source,keeps_original,role
+layer,prompt,this map,only if archived,how the ask is worded
+layer,schema,this map,yes,shape of the answer
+layer,context,Karpathy framing June 2025 reported,no by itself,tokens in the window this step
+layer,archive,this sitting,yes,bytes that exist when not in the window
+layer,cut,ExactCut LEFT$ already sealed,only if archive remains,working copy shorter than the archive
+layer,check,produce-validate-distribute already sealed,yes,gate before the cut is trusted
+failure,poisoning,Breunig 2025-06-22 primary,n/a,error enters the context and is referenced again
+failure,distraction,Breunig 2025-06-22 primary,n/a,context so long the model neglects training
+failure,confusion,Breunig 2025-06-22 primary,n/a,superfluous content used for a low-quality response
+failure,clash,Breunig 2025-06-22 primary,n/a,new information or tools conflict with other information in the context
+warning,context rot,Anthropic 2025-09-29 primary,n/a,recall falls as token count rises
+warning,aggressive compaction,Anthropic 2025-09-29 primary,n/a,can drop context whose importance shows up later
+rule,no slash-and-burn,this sitting,yes,10 percent or 30 percent drop with no archive is not acceptable for an AI record
+rule,LEFT$,ExactCut already sealed,yes,save the original string then cut the working copy
