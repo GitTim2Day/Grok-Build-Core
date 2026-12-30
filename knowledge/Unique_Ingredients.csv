@@ -1,0 +1,14 @@
+Ingredient_Name,Ingredient_Type,CAS,Regulatory_Status,Therapeutic_Category_or_Function,DEA_Schedule,Notes,Source
+Acetaminophen,API,103-90-2,OTC,Analgesic/Antipyretic,,Common single-entity and combination ingredient,FDA / USP
+Amoxicillin,API,26787-78-0,Legend,Antibiotic (penicillin),,Common oral antibiotic,FDA
+Bacitracin Zinc,API,1405-89-6,OTC,Topical antibiotic,,Listed once; used in Neosporin Polysporin and others,FDA / DailyMed
+Neomycin Sulfate,API,1405-10-3,OTC,Topical antibiotic (aminoglycoside),,Listed once; used in Neosporin and other neomycin combinations,FDA / DailyMed
+Polymyxin B Sulfate,API,1405-20-5,OTC,Topical antibiotic,,Listed once; used in Neosporin Polysporin and others,FDA / DailyMed
+Lidocaine HCl,API,73-78-9,Legend,Local anesthetic,,Listed once; can be linked into Neosporin Plus or other pain-relief combinations,USP / FDA
+Ivermectin,API,70288-86-7,Legend / Restricted,Antiparasitic,,State access varies,FDA
+Microcrystalline Cellulose NF (PH-105),Excipient,9004-34-6,OTC/Excipient,Diluent / binder,,PCCA item 30-1130,USP / PCCA
+Lactose Monohydrate NF,Excipient,64044-51-5,OTC/Excipient,Diluent,,Common filler,USP
+Petrolatum,Excipient,,OTC/Excipient,Base / vehicle,,Common ointment base in Neosporin-type products,USP
+Sodium Pyruvate,Excipient,,OTC/Excipient,Stabilizer / other,,Often present in Neosporin formulations,DailyMed
+"Controlled-release matrix tablet (example)",Finished product component,,,Controlled-delivery carrier,,User example; can be linked to an immediate-release mixture,User
+"Immediate-release titrate mixture",Mixture component,,,Immediate-release component,,User compounding example,User
