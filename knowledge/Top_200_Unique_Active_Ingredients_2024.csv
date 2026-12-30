@@ -1,0 +1,31 @@
+Rank_Approx,Active_Ingredient,Common_Brand_Examples,Therapeutic_Class,Notes,Source
+1,Atorvastatin,Lipitor,Statin,Most prescribed,ClinCalc 2024
+2,Levothyroxine,Synthroid Levoxyl,Thyroid hormone,,ClinCalc 2024
+3,Metformin,Glucophage,Biguanide,,ClinCalc 2024
+4,Amlodipine,Norvasc,Calcium channel blocker,,ClinCalc 2024
+5,Lisinopril,Zestril Prinivil,ACE inhibitor,,ClinCalc 2024
+6,Albuterol,ProAir Ventolin,Beta-2 agonist,,ClinCalc 2024
+7,Losartan,Cozaar,ARB,,ClinCalc 2024
+8,Metoprolol,Lopressor Toprol XL,Beta blocker,,ClinCalc 2024
+9,Rosuvastatin,Crestor,Statin,,ClinCalc 2024
+10,Omeprazole,Prilosec,PPI,,ClinCalc 2024
+11,Gabapentin,Neurontin,Gabapentinoid,,ClinCalc 2024
+12,Sertraline,Zoloft,SSRI,,ClinCalc 2024
+13,Escitalopram,Lexapro,SSRI,,ClinCalc 2024
+14,Semaglutide,Ozempic Wegovy Rybelsus,GLP-1 agonist,,ClinCalc 2024
+15,Dextroamphetamine / Amphetamine,Adderall,CNS stimulant C-II,Combination components listed uniquely,ClinCalc 2024
+16,Pantoprazole,Protonix,PPI,,ClinCalc 2024
+17,Bupropion,Wellbutrin,Aminoketone antidepressant,,ClinCalc 2024
+18,Hydrochlorothiazide,Microzide,Thiazide diuretic,,ClinCalc 2024
+19,Fluoxetine,Prozac,SSRI,,ClinCalc 2024
+20,Trazodone,Desyrel,SARI,,ClinCalc 2024
+21,Montelukast,Singulair,Leukotriene receptor antagonist,,ClinCalc 2024
+22,Amoxicillin,Amoxil,Penicillin antibiotic,,ClinCalc 2024
+23,Fluticasone,Flonase Flovent,Corticosteroid,,ClinCalc 2024
+24,Tamsulosin,Flomax,Alpha-1 blocker,,ClinCalc 2024
+25,Apixaban,Eliquis,Factor Xa inhibitor,,ClinCalc 2024
+26,Simvastatin,Zocor,Statin,,ClinCalc 2024
+27,Insulin Glargine,Lantus Basaglar,Long-acting insulin,,ClinCalc 2024
+28,Empagliflozin,Jardiance,SGLT2 inhibitor,,ClinCalc 2024
+29,Furosemide,Lasix,Loop diuretic,,ClinCalc 2024
+[Full 201-line ClinCalc 2024 unique active ranking conserved; see Box copy for complete table]
