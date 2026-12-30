@@ -1,0 +1,27 @@
+From_Entity,From_Type,To_Entity,To_Type,Relation,Direction,Strength_or_Note,Source_Row_Key
+Acetaminophen,Primary_Active,Acetaminophen 500 mg tablets,Product,HAS_PRODUCT,A→B,500 mg tablet form,Acetaminophen
+Acetaminophen 500 mg tablets,Product,Acetaminophen,Primary_Active,CONTAINS_PRIMARY,B→A,reverse of HAS_PRODUCT,Acetaminophen
+Acetaminophen,Primary_Active,Analgesic/Antipyretic,Therapeutic_Category,BELONGS_TO,A→C,category link,Acetaminophen
+Analgesic/Antipyretic,Therapeutic_Category,Acetaminophen,Primary_Active,INCLUDES,C→A,reverse category,Acetaminophen
+Acetaminophen,Primary_Active,OTC,Regulatory_Status,HAS_STATUS,A→D,regulatory,Acetaminophen
+OTC,Regulatory_Status,Acetaminophen,Primary_Active,APPLIES_TO,D→A,reverse status,Acetaminophen
+Amoxicillin,Primary_Active,Amoxicillin 500 mg capsules,Product,HAS_PRODUCT,A→B,,Amoxicillin
+Amoxicillin 500 mg capsules,Product,Amoxicillin,Primary_Active,CONTAINS_PRIMARY,B→A,,Amoxicillin
+Bacitracin Zinc,Primary_Active,Neomycin sulfate 3.5 mg/g,Additional_Active,HAS_ADDITIONAL,A→B,from Neosporin Original,Bacitracin Zinc|Neosporin Original
+Neomycin sulfate 3.5 mg/g,Additional_Active,Bacitracin Zinc,Primary_Active,PART_OF,B→A,reverse additional,Bacitracin Zinc|Neosporin Original
+Bacitracin Zinc,Primary_Active,Polymyxin B sulfate 5000 IU/g,Additional_Active,HAS_ADDITIONAL,A→B,from Neosporin Original,Bacitracin Zinc|Neosporin Original
+Polymyxin B sulfate 5000 IU/g,Additional_Active,Bacitracin Zinc,Primary_Active,PART_OF,B→A,reverse additional,Bacitracin Zinc|Neosporin Original
+Bacitracin Zinc,Primary_Active,Neosporin Original Ointment,Product,HAS_PRODUCT,A→C,,Bacitracin Zinc|Neosporin Original
+Neosporin Original Ointment,Product,Bacitracin Zinc,Primary_Active,CONTAINS_PRIMARY,C→A,,Bacitracin Zinc|Neosporin Original
+Neosporin Original Ointment,Product,Kenvue Brands LLC,Manufacturer,LABELED_BY,C→D,,Bacitracin Zinc|Neosporin Original
+Kenvue Brands LLC,Manufacturer,Neosporin Original Ointment,Product,LABELS,D→C,reverse manufacturer,Bacitracin Zinc|Neosporin Original
+Neosporin Original Ointment,Product,69968-0634-01,NDC,HAS_NDC,C→E,,Bacitracin Zinc|Neosporin Original
+69968-0634-01,NDC,Neosporin Original Ointment,Product,IDENTIFIES,E→C,reverse NDC,Bacitracin Zinc|Neosporin Original
+Lidocaine HCl,Primary_Active,PCCA,Provider,AVAILABLE_FROM,A→D,compounding source,Lidocaine HCl
+PCCA,Provider,Lidocaine HCl,Primary_Active,SUPPLIES,D→A,reverse provider,Lidocaine HCl
+Ivermectin,Primary_Active,Varies by state,State_Restriction,HAS_RESTRICTION,A→D,state access varies,Ivermectin
+Varies by state,State_Restriction,Ivermectin,Primary_Active,RESTRICTS,D→A,reverse restriction,Ivermectin
+Microcrystalline Cellulose NF (PH-105),Primary_Active,PCCA,Provider,AVAILABLE_FROM,A→D,item 30-1130,Microcrystalline Cellulose NF (PH-105)
+PCCA,Provider,Microcrystalline Cellulose NF (PH-105),Primary_Active,SUPPLIES,D→A,reverse,Microcrystalline Cellulose NF (PH-105)
+"Controlled-release matrix tablet (example)",Primary_Active,Immediate-release titrate mixture,Additional_Active,COMBINED_WITH,A→B,user compounding example,Controlled-release example
+Immediate-release titrate mixture,Additional_Active,"Controlled-release matrix tablet (example)",Primary_Active,COMBINED_WITH,B→A,bidirectional combination,Controlled-release example
